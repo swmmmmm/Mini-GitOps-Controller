@@ -1,0 +1,48 @@
+version: 1
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      "8080": 80
+    env:
+      MODE: production
+      DEBUG: "false"
+    restart: unless-stopped
+
+  echo:
+    image: traefik/whoami:v1.10
+    command: ["--port", "8000"]
+    ports:
+      "8090": 8000
+
+# Другой пример
+
+  # preview:
+  #   image: nginx:1.28-alpine
+  #   ports:
+  #     "8081": 80
+  #     "8082": 80
+  #   restart: always
+
+  # cache:
+  #   image: memcached:1.6-alpine
+  #   command: ["memcached", "-m", "64"]
+  #   bind: "127.0.0.1"
+  #   ports:
+  #     "11211": 11211
+  #   restart: on-failure
+
+  # mail:
+  #   image: axllent/mailpit:v1.21.0
+  #   ports:
+  #     "1025": 1025
+  #     "8025": 8025
+  #   restart: "no"
+
+  # heartbeat:
+  #   image: busybox:1.37
+  #   env:
+  #     MESSAGE: "worker is running"
+  #     INTERVAL: "30"
+  #   command: ["sh", "-c", 'while true; do echo "$MESSAGE"; sleep "$INTERVAL"; done']
